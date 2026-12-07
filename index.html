@@ -1,54 +1,77 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Rule Based Chatbot</title>
-
+    <title>Tic Tac Toe AI</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <div class="chat-container">
+    <div class="container">
 
-        <div class="chat-header">
-            <div class="bot-icon">🤖</div>
+        <header>
+            <h1>🎮 TIC TAC TOE</h1>
+            <p>Human vs Artificial Intelligence</p>
+        </header>
 
-            <div>
-                <h2>AI Chatbot</h2>
-                <p>Online | Rule-Based Assistant</p>
-            </div>
-        </div>
+        <div class="scoreboard">
 
-        <div class="chat-box" id="chatBox">
-
-            <div class="message bot-message">
-                Hello! 👋 Welcome to my chatbot.
-                <br>
-                How can I help you today?
+            <div class="score">
+                <h3>YOU (X)</h3>
+                <span id="humanScore">0</span>
             </div>
 
-        </div>
+            <div class="score">
+                <h3>DRAW</h3>
+                <span id="drawScore">0</span>
+            </div>
 
-        <div class="chat-input">
-
-            <input
-                type="text"
-                id="userInput"
-                placeholder="Type your message..."
-                autocomplete="off"
-            >
-
-            <button onclick="sendMessage()">Send ➤</button>
+            <div class="score">
+                <h3>AI (O)</h3>
+                <span id="aiScore">0</span>
+            </div>
 
         </div>
 
-        <div class="footer">
-            Powered by HTML, CSS & JavaScript
+        <div class="status" id="status">
+            Your Turn! Choose a box.
         </div>
+
+        <div class="board" id="board">
+
+            <button class="cell" data-index="0"></button>
+            <button class="cell" data-index="1"></button>
+            <button class="cell" data-index="2"></button>
+
+            <button class="cell" data-index="3"></button>
+            <button class="cell" data-index="4"></button>
+            <button class="cell" data-index="5"></button>
+
+            <button class="cell" data-index="6"></button>
+            <button class="cell" data-index="7"></button>
+            <button class="cell" data-index="8"></button>
+
+        </div>
+
+        <div class="buttons">
+
+            <button id="restartBtn">
+                🔄 Restart Game
+            </button>
+
+            <button id="resetBtn">
+                Reset Score
+            </button>
+
+        </div>
+
+        <footer>
+            Powered by Minimax Algorithm
+        </footer>
 
     </div>
 
