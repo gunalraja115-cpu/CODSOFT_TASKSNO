@@ -1,306 +1,148 @@
+function sendMessage() {
 
-const cells = document.querySelectorAll(".cell");
-const statusText = document.getElementById("status");
+    let input = document.getElementById("userInput");
 
-const humanScoreText = document.getElementById("humanScore");
-const aiScoreText = document.getElementById("aiScore");
-const drawScoreText = document.getElementById("drawScore");
+    let userText = input.value.trim();
 
-const restartBtn = document.getElementById("restartBtn");
-const resetBtn = document.getElementById("resetBtn");
-
-let board = ["", "", "", "", "", "", "", "", ""];
-
-let gameActive = true;
-let humanScore = 0;
-let aiScore = 0;
-let drawScore = 0;
-
-const HUMAN = "X";
-const AI = "O";
-
-const winningCombinations = [
-    [0, 1, 2],
-    [3, 4, 5],
-    [6, 7, 8],
-    [0, 3, 6],
-    [1, 4, 7],
-    [2, 5, 8],
-    [0, 4, 8],
-    [2, 4, 6]
-];
-
-// Handle human player click
-
-cells.forEach(cell => {
-
-    cell.addEventListener("click", () => {
-
-        const index = Number(cell.dataset.index);
-
-        if (!gameActive || board[index] !== "") {
-            return;
-        }
-
-        makeMove(index, HUMAN);
-
-        if (!gameActive) return;
-
-        statusText.textContent = "AI is thinking...";
-
-        setTimeout(() => {
-            const bestMove = findBestMove();
-
-            if (bestMove !== -1) {
-                makeMove(bestMove, AI);
-            }
-        }, 400);
-
-    });
-
-});
-
-// Make a move
-
-function makeMove(index, player) {
-
-    if (!gameActive || board[index] !== "") {
+    if (userText === "") {
         return;
     }
 
-    board[index] = player;
+    displayMessage(userText, "user-message");
 
-    cells[index].textContent = player;
+    input.value = "";
 
-    const result = checkWinner(board);
+    let response = getBotResponse(userText);
 
-    if (result) {
-        endGame(result);
-        return;
-    }
+    setTimeout(function () {
+        displayMessage(response, "bot-message");
+    }, 500);
 
-    if (board.every(cell => cell !== "")) {
 
-        gameActive = false;
-        drawScore++;
+function displayMessage(message, className) {
 
-        drawScoreText.textContent = drawScore;
+    let chatBox = document.getElementById("chatBox");
 
-        statusText.textContent = "🤝 Game Draw!";
+    let messageElement = document.createElement("div");
 
-        return;
-    }
+    messageElement.className = "message " + className;
 
-    if (player === HUMAN) {
-        statusText.textContent = "AI is thinking...";
-    } else {
-        statusText.textContent = "Your Turn! Choose a box.";
-    }
+    messageElement.textContent = message;
 
+    chatBox.appendChild(messageElement);
+
+    chatBox.scrollTop = chatBox.scrollHeight;
 }
 
-// Check winner
 
-function checkWinner(currentBoard) {
+function getBotResponse(input) {
 
-    for (let combination of winningCombinations) {
+    let message = input.toLowerCase();
 
-        const [a, b, c] = combination;
+    // Greeting responses
 
-        if (
-            currentBoard[a] !== "" &&
-            currentBoard[a] === currentBoard[b] &&
-            currentBoard[b] === currentBoard[c]
-        ) {
-
-            return {
-                winner: currentBoard[a],
-                combination: combination
-            };
-
-        }
-
+    if (message.match(/\b(hi|hello|hey)\b/)) {
+        return "Hello! Nice to meet you. How can I help you?";
     }
 
-    return null;
+    // Good morning
 
-}
-
-// Minimax Algorithm
-
-function minimax(currentBoard, depth, isMaximizing) {
-
-    const result = checkWinner(currentBoard);
-
-    if (result) {
-
-        if (result.winner === AI) {
-            return 10 - depth;
-        }
-
-        if (result.winner === HUMAN) {
-            return depth - 10;
-        }
-
+    else if (message.includes("good morning")) {
+        return "Good morning! Have a wonderful day!";
     }
 
-    if (currentBoard.every(cell => cell !== "")) {
-        return 0;
+    // Good evening
+
+    else if (message.includes("good evening")) {
+        return "Good evening! How is your day going?";
     }
 
-    if (isMaximizing) {
+    // Name
 
-        let bestScore = -Infinity;
-
-        for (let i = 0; i < 9; i++) {
-
-            if (currentBoard[i] === "") {
-
-                currentBoard[i] = AI;
-
-                let score = minimax(
-                    currentBoard,
-                    depth + 1,
-                    false
-                );
-
-                currentBoard[i] = "";
-
-                bestScore = Math.max(bestScore, score);
-
-            }
-
-        }
-
-        return bestScore;
-
-    } else {
-
-        let bestScore = Infinity;
-
-        for (let i = 0; i < 9; i++) {
-
-            if (currentBoard[i] === "") {
-
-                currentBoard[i] = HUMAN;
-
-                let score = minimax(
-                    currentBoard,
-                    depth + 1,
-                    true
-                );
-
-                currentBoard[i] = "";
-
-                bestScore = Math.min(bestScore, score);
-
-            }
-
-        }
-
-        return bestScore;
-
+    else if (message.includes("your name")) {
+        return "I am a Rule-Based Chatbot created using JavaScript!";
     }
 
-}
+    // How are you
 
-// Find the best AI move
-
-function findBestMove() {
-
-    let bestScore = -Infinity;
-    let bestMove = -1;
-
-    for (let i = 0; i < 9; i++) {
-
-        if (board[i] === "") {
-
-            board[i] = AI;
-
-            let score = minimax(board, 0, false);
-
-            board[i] = "";
-
-            if (score > bestScore) {
-
-                bestScore = score;
-                bestMove = i;
-
-            }
-
-        }
-
+    else if (message.includes("how are you")) {
+        return "I am doing great! Thanks for asking.";
     }
 
-    return bestMove;
+    // Help
 
-}
-
-// End game
-
-function endGame(result) {
-
-    gameActive = false;
-
-    result.combination.forEach(index => {
-        cells[index].classList.add("win");
-    });
-
-    if (result.winner === HUMAN) {
-
-        humanScore++;
-
-        humanScoreText.textContent = humanScore;
-
-        statusText.textContent = "🎉 Congratulations! You Won!";
-
-    } else {
-
-        aiScore++;
-
-        aiScoreText.textContent = aiScore;
-
-        statusText.textContent = "🤖 AI Wins! Try Again!";
-
+    else if (message.includes("help")) {
+        return "Sure! You can ask me about Java, HTML, CSS, JavaScript, college or programming.";
     }
 
+    // Java
+
+    else if (message.includes("java")) {
+        return "Java is an object-oriented programming language used to develop applications.";
+    }
+
+    // HTML
+
+    else if (message.includes("html")) {
+        return "HTML stands for HyperText Markup Language. It is used to create web page structures.";
+    }
+
+    // CSS
+
+    else if (message.includes("css")) {
+        return "CSS stands for Cascading Style Sheets. It is used to style web pages.";
+    }
+
+    // JavaScript
+
+    else if (message.includes("javascript")) {
+        return "JavaScript is a programming language used to make websites interactive.";
+    }
+
+    // Programming
+
+    else if (message.includes("programming")) {
+        return "Programming means writing instructions for computers to perform tasks.";
+    }
+
+    // College
+
+    else if (message.includes("college")) {
+        return "College life is a great opportunity to learn new skills and build your career!";
+    }
+
+    // Joke
+
+    else if (message.includes("joke")) {
+        return "Why do programmers prefer dark mode? Because light attracts bugs! 😂";
+    }
+
+    // Thank you
+
+    else if (message.includes("thank")) {
+        return "You're welcome! Happy to help you.";
+    }
+
+    // Bye
+
+    else if (message.match(/\b(bye|goodbye)\b/)) {
+        return "Goodbye! Have a nice day. See you again!";
+    }
+
+    // Default response
+
+    else {
+        return "Sorry, I don't understand that question. Try asking me something about programming!";
+    }
 }
 
-// Restart game
 
-function restartGame() {
+// Enter key support
 
-    board = ["", "", "", "", "", "", "", "", ""];
+document.getElementById("userInput").addEventListener("keydown", function(event) {
 
-    gameActive = true;
+    if (event.key === "Enter") {
+        sendMessage();
+    }
 
-    cells.forEach(cell => {
-
-        cell.textContent = "";
-        cell.classList.remove("win");
-
-    });
-
-    statusText.textContent = "Your Turn! Choose a box.";
-
-}
-
-// Reset scoreboard
-
-function resetScore() {
-
-    humanScore = 0;
-    aiScore = 0;
-    drawScore = 0;
-
-    humanScoreText.textContent = 0;
-    aiScoreText.textContent = 0;
-    drawScoreText.textContent = 0;
-
-    restartGame();
-
-}
-
-restartBtn.addEventListener("click", restartGame);
-
-resetBtn.addEventListener("click", resetScore);
+})}
