@@ -1,0 +1,162 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #141e30, #243b55);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.container {
+    width: 650px;
+    max-width: 100%;
+    text-align: center;
+}
+
+header {
+    color: white;
+    margin-bottom: 30px;
+}
+
+.logo {
+    font-size: 45px;
+    margin-bottom: 10px;
+}
+
+header h1 {
+    font-size: 32px;
+    margin-bottom: 12px;
+    color: #40d9ff;
+}
+
+header p {
+    color: #ddd;
+    font-size: 16px;
+}
+
+.upload-card {
+    background: white;
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+}
+
+.upload-icon {
+    font-size: 50px;
+    margin-bottom: 15px;
+}
+
+.upload-card h2 {
+    color: #222;
+    margin-bottom: 12px;
+}
+
+.upload-card p {
+    color: #666;
+    margin-bottom: 20px;
+}
+
+input[type="file"] {
+    display: none;
+}
+
+.upload-label {
+    display: inline-block;
+    padding: 13px 25px;
+    background: #e8f5ff;
+    color: #0879bd;
+    border: 2px dashed #2196f3;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#fileName {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+button {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #2196f3, #00c6ff);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+.result {
+    margin-top: 30px;
+    padding-top: 25px;
+    border-top: 1px solid #ddd;
+}
+
+.preview {
+    width: 100%;
+    max-height: 350px;
+    object-fit: contain;
+    margin: 15px 0;
+    border-radius: 12px;
+    background: #f1f1f1;
+}
+
+.caption-box {
+    background: #eaf7ff;
+    padding: 22px;
+    border-radius: 12px;
+    border-left: 5px solid #2196f3;
+}
+
+.caption-box h2 {
+    color: #0879bd;
+}
+
+.caption-box p {
+    color: #222;
+    font-size: 17px;
+    line-height: 1.6;
+    margin-top: 12px;
+}
+
+.error {
+    background: #ffe6e6;
+    color: #c62828;
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+footer {
+    color: #ccc;
+    margin-top: 25px;
+    font-size: 13px;
+}
+
+@media(max-width: 500px) {
+
+    header h1 {
+        font-size: 25px;
+    }
+
+    .upload-card {
+        padding: 22px 15px;
+    }
+
+}

@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Image Captioning AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <div class="logo">✨</div>
+            <h1>Image Captioning AI</h1>
+            <p>Upload an image and let AI describe it!</p>
+        </header>
+
+        <div class="upload-card">
+
+            <div class="upload-icon">📸</div>
+
+            <h2>Upload Your Image</h2>
+
+            <p>Choose an image to generate an AI caption.</p>
+
+            <form action="/caption" method="POST"
+                  enctype="multipart/form-data">
+
+                <label for="imageInput" class="upload-label">
+                    Choose Image
+                </label>
+
+                <input
+                    type="file"
+                    name="image"
+                    id="imageInput"
+                    accept="image/png,image/jpeg,image/webp"
+                    required
+                >
+
+                <p id="fileName">No image selected</p>
+
+                <button type="submit">
+                    Generate Caption ✨
+                </button>
+
+            </form>
+
+            {% if error %}
+                <div class="error">
+                    {{ error }}
+                </div>
+            {% endif %}
+
+            {% if caption %}
+
+                <div class="result">
+
+                    <h2>Uploaded Image</h2>
+
+                    <img
+                        src="{{ url_for('uploaded_file', filename=image_filename) }}"
+                        alt="Uploaded image"
+                        class="preview"
+                    >
+
+                    <div class="caption-box">
+
+                        <h2>🤖 AI Generated Caption</h2>
+
+                        <p>{{ caption }}</p>
+
+                    </div>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+        <footer>
+            Developed using Python, Flask and BLIP AI
+        </footer>
+
+    </div>
+
+    <script>
+        const imageInput = document.getElementById("imageInput");
+        const fileName = document.getElementById("fileName");
+
+        imageInput.addEventListener("change", function () {
+
+            if (this.files.length > 0) {
+                fileName.textContent = this.files[0].name;
+            } else {
+                fileName.textContent = "No image selected";
+            }
+
+        });
+    </script>
+
+</body>
+
+</html>
